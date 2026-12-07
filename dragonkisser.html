@@ -126,17 +126,16 @@
                             <h3>Three-Phase Encounter</h3>
                             <p>Luciana has three different attack phases with each phase having its own "routes." 
                                 The State Tree checks whether or not we should be in the current phase and then chooses a route randomly with a constrait.
-
-                            </p>
-                            <h3>Randomized Attack Routes</h3>
-                            <p>Starting out all routes are marked as being playable using a boolean. 
-                                This descision allows for random selection without back to back repition of routes.
                             </p>
                         </div>
                     </article>
                     <article class="tech-item">
                         <button class="tech-image-link" type="button" data-full-image="media/pictures/Phase1Route3.png" aria-label="View enlarged image"><img class="tech-image" src="media/pictures/Phase1Route3.png" alt="Luciana's State Tree attack route, with attacks, timed waits, and route completion" loading="lazy"></button>
                         <div class="tech-copy">
+                            <h3>Randomized Attack Routes</h3>
+                            <p>Starting out all routes are marked as being playable using a boolean. 
+                                This descision allows for random selection without back to back repition of routes.
+                            </p>
                             <h3>Attack Route Execution</h3>
                             <p>Individual routes contain attack tasks, waits, and a disable route task. 
                                 The attack and wait tasks allow for variation between phases.
