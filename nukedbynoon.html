@@ -10,21 +10,10 @@
     <meta property="og:description" content="A stealth game with enemy AI that detects, searches for, and attacks the player.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
     <link rel="stylesheet" href="styles.css">
-
-    <style>
-        .video {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #29242d;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    </style>
 </head>
+
 <body>
+
     <header>
         <div class="wrap nav">
             <a class="brand" href="index.html"><img src="media/pictures/linkedinpfp.png" alt="">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></a>
@@ -48,19 +37,32 @@
         </aside>
 
         <div class="project-content">
-            <div class="eyebrow">Project · AI · Game Design</div>
+            <div class="eyebrow">Project · Class project</div>
             <h1>Nuked by Noon</h1>
-            <p class="subtitle">
-                Stealth game · Enemy AI · Role: all programming, with artists on visual assets<br>
-                CSANM 342: Real-Time Techniques / CSANM 494R: Special Problems · 2025–2026
-            </p>
+            <p class="tagline">A stealth game with enemy AI that hunts the player.</p>
 
-            <!-- EDITABLE DESCRIPTION: Nuked by Noon project overview. -->
+            <dl class="glance">
+                <div><dt>Role</dt><dd>Programmer (all programming), working with artists on visuals</dd></div>
+                <div><dt>Tools</dt><dd>Unreal Engine, State Trees, AI Perception</dd></div>
+                <div><dt>Context</dt><dd>CSANM 342: Real-Time Techniques / CSANM 494R: Special Problems, 2025–2026</dd></div>
+                <div><dt>Status</dt><dd>Completed · Not on Steam</dd></div>
+            </dl>
+
             <p class="intro">
                 Nuked by Noon is a stealth game where I handled all of the programming and collaborated with artists for visual assets.
-                My main focus was designing an AI system that can detect, search for, and attack the player using Unreal's State Trees and AI Perception,
+                My main focus was designing an AI system that can detect, search for, and attack the player,
                 creating an enemy that reacts intelligently to the player's movements and visibility.
             </p>
+
+            <section class="section">
+                <h2>What I built</h2>
+                <ul class="contribs">
+                <li><strong>All of the game's programming</strong>, with art pieces being suplemented by FAB or other artists.</li>
+                <li><strong>Enemy AI</strong> that detects, searches for, and attacks the player.</li>
+                <li><strong>Built with Unreal's State Trees and AI Perception</strong>, so the enemy reacts to what it can see of the player.</li>
+                </ul>
+            </section>
+            <!-- To expand this into a full case study, add short sections below: the problem, how I solved it (with a diagram or screenshot), and the result. -->
 
             <section class="section" id="video">
                 <h2>Final gameplay</h2>
@@ -70,14 +72,8 @@
                         title="Nuked By Noon Final Gameplay"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen
-                        loading="lazy">
-                    </iframe>
+                        loading="lazy"></iframe>
                 </div>
-            </section>
-
-            <section class="focus-sections" aria-label="Project focus">
-                <div class="focus-section"><h2>Programming</h2></div>
-                <div class="focus-section"><h2>Design</h2></div>
             </section>
 
         </div>
@@ -98,5 +94,6 @@
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
+
 </body>
 </html>

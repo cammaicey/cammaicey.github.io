@@ -13,7 +13,6 @@
 
     <style>
         .project-content { position: relative; isolation: isolate; }
-
         .project-content::before {
             content: "";
             position: absolute;
@@ -26,76 +25,17 @@
             pointer-events: none;
             z-index: -1;
         }
-
         .project-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .project-title-row h1 { margin: 8px 0; }
         .steam-title-button { padding: 8px 12px; font-size: .88rem; white-space: nowrap; }
-
-        .section-desc { color: var(--muted); margin: -4px 0 18px; }
-
-        .featured {
-            background: var(--paper);
-            border: 1px solid #494052;
-            border-radius: 14px;
-            padding: 22px;
-        }
-
-        .feature-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
+        .featured { background: var(--paper); border: 1px solid #494052; border-radius: 14px; padding: 22px; }
+        .feature-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
         .feature-title h3 { margin: 0; font-size: 1.12rem; }
-
-        .feature-label {
-            background: var(--accent-light);
-            color: var(--accent);
-            padding: 4px 9px;
-            border-radius: 6px;
-            font-size: .8rem;
-        }
-
-        .embed {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            width: 100%;
-            background: #302b34;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
+        .feature-label { background: var(--accent-light); color: var(--accent); padding: 4px 9px; border-radius: 6px; font-size: .8rem; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-
-        .media-card {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 11px;
-            overflow: hidden;
-        }
-
-        .media-card img { display: block; width: 100%; height: auto; }
-
-        .media-placeholder {
-            aspect-ratio: 16 / 9;
-            background: #29242d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 18px;
-            color: var(--muted);
-            font-size: .9rem;
-        }
-
-        .caption { padding: 12px 14px; color: var(--muted); font-size: .9rem; }
-        .caption strong { display: block; color: var(--ink); margin-bottom: 3px; }
-
-        .videos .media-card .embed { border-radius: 0; }
+        .media-card { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+        .media-card .embed { border-radius: 0; }
+        .media-card .caption { padding: 12px 14px; margin: 0; }
     </style>
 </head>
 
@@ -124,127 +64,95 @@
         </aside>
 
         <div class="project-content">
-
-            <div class="eyebrow">Senior Capstone · Luciana</div>
+            <div class="eyebrow">Project · Released on Steam</div>
 
             <div class="project-title-row">
                 <h1>Dragon Kisser</h1>
                 <a class="button primary steam-title-button" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">View on Steam ↗</a>
             </div>
 
-            <p class="subtitle">Gameplay Programmer · Boss AI &amp; Technical Animation</p>
+            <p class="tagline">A boss-fight game about romancing a dragon.</p>
+
+            <dl class="glance">
+                <div><dt>Role</dt><dd>Gameplay Programmer · Boss AI &amp; Technical Animation</dd></div>
+                <div><dt>Tools</dt><dd>Unreal Engine, State Trees, Behavior Trees, Perforce</dd></div>
+                <div><dt>Context</dt><dd>BYU Senior Capstone, 2025–2026</dd></div>
+                <div><dt>Status</dt><dd>Completed · On Steam</dd></div>
+            </dl>
 
             <p class="intro">
                 Dragon Kisser follows Domingo the chicken as he attempts to
                 romance the dragon Luciana through a boss fight, dancing,
                 and minigames. I worked on Luciana, contributing her AI
-                and animation systems. This page gathers gameplay footage,
-                playthroughs, and technical breakdowns.
+                and animation systems.
             </p>
 
-            <section class="focus-sections" aria-label="Project focus">
-                <div class="focus-section"><h2>Programming</h2></div>
-                <div class="focus-section"><h2>Design</h2></div>
+            <section class="section">
+                <h2>What I built</h2>
+                <ul class="contribs">
+                <li><strong>Luciana's AI behavior</strong>, built with Unreal State Trees and Behavior Trees.</li>
+                <li><strong>Her Animation Blueprint</strong>, with procedural animation for her neck, head, and eyes.</li>
+                </ul>
             </section>
+            <!-- To expand this into a full case study, add short sections below: the problem, how I solved it (with a diagram or screenshot), and the result. -->
 
-            <!-- Featured coverage -->
             <section class="section">
                 <h2>Featured coverage</h2>
                 <p class="section-desc">
-                    Dragon Kisser is featured in an Iron Pineapple video,
-                    a well known soulslike gaming YouTuber. Jump to the
-                    game's segment below.
+                    Dragon Kisser is featured in an Iron Pineapple video, a well known soulslike gaming YouTuber. The embed jumps to the game's segment.
                 </p>
-
                 <div class="featured">
                     <div class="feature-title">
                         <h3>Iron Pineapple</h3>
                         <span class="feature-label">Featured playthrough / coverage</span>
                     </div>
-
-                    <div class="embed" style="margin-top: 14px">
+                    <div class="embed">
                         <iframe referrerpolicy="strict-origin-when-cross-origin"
                             src="https://www.youtube.com/embed/I_-Q3KZtScw?start=3202"
                             title="Iron Pineapple plays Dragon Kisser - Steam Dumpster Diving"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowfullscreen
-                            loading="lazy"
-                        ></iframe>
+                            loading="lazy"></iframe>
                     </div>
-
-                    <div class="caption">
+                    <p class="caption">
                         Full episode · Dragon Kisser segment starts around 53:22 ·
                         <a href="https://www.youtube.com/watch?v=I_-Q3KZtScw&amp;t=3202s" target="_blank" rel="noreferrer">Open on YouTube</a>
-                    </div>
+                    </p>
                 </div>
             </section>
 
-            <!-- Community videos -->
             <section class="section">
                 <h2>Other notable videos</h2>
-                <p class="section-desc">
-                    Community playthroughs, creators, streams, and videos
-                    featuring the game.
-                </p>
-
-                <div class="grid videos">
-
+                <p class="section-desc">Community playthroughs, creators, and videos featuring the game.</p>
+                <div class="grid">
                     <article class="media-card">
                         <div class="embed">
                             <iframe referrerpolicy="strict-origin-when-cross-origin"
                                 src="https://www.youtube.com/embed/Nm60rMTYvXs"
                                 title="Dragon Kisser Playthrough by CrankyTemplar"
                                 allowfullscreen
-                                loading="lazy"
-                            ></iframe>
+                                loading="lazy"></iframe>
                         </div>
                         <div class="caption">
                             <strong>CrankyTemplar — Dragon Kisser Playthrough (No Damage)</strong>
                             Community playthrough
                         </div>
                     </article>
-
                     <article class="media-card">
                         <div class="embed">
                             <iframe referrerpolicy="strict-origin-when-cross-origin"
                                 src="https://www.youtube.com/embed/eAbx3w8wqQs"
                                 title="Dragon Kisser Official Launch Trailer by Indie Games Hub"
                                 allowfullscreen
-                                loading="lazy"
-                            ></iframe>
+                                loading="lazy"></iframe>
                         </div>
                         <div class="caption">
                             <strong>Indie Games Hub — Dragon Kisser Official Launch Trailer</strong>
                             Reposted trailer
                         </div>
                     </article>
-
                 </div>
             </section>
-
-            <!--
-            SCREENSHOT GALLERY (hidden until you have real images).
-            To show it, remove this comment wrapper and replace each
-            placeholder <div> with <img src="media/pictures/your-image.jpg" alt="...">.
-
-            <section class="section">
-                <h2>Screenshots &amp; gallery</h2>
-                <div class="grid">
-                    <article class="media-card">
-                        <div class="media-placeholder">Gameplay screenshot</div>
-                        <div class="caption"><strong>Gameplay</strong>Boss encounter / player perspective</div>
-                    </article>
-                    <article class="media-card">
-                        <div class="media-placeholder">AI / State Tree image</div>
-                        <div class="caption"><strong>Boss AI</strong>Luciana's state logic</div>
-                    </article>
-                    <article class="media-card">
-                        <div class="media-placeholder">Animation image</div>
-                        <div class="caption"><strong>Technical animation</strong>Procedural look-at and neck setup</div>
-                    </article>
-                </div>
-            </section>
-            -->
 
         </div>
     </main>

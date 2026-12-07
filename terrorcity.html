@@ -4,17 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Welcome to Terror City | Camrynn Zumwalt</title>
-    <meta name="robots" content="noindex">
     <meta name="description" content="Welcome to Terror City: a game set in a 1980s city pulled into another dimension, where you work as a freelance crime solver. Camrynn Zumwalt is producer, programmer, and tech artist.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Welcome to Terror City | Camrynn Zumwalt">
     <meta property="og:description" content="A game set in a 1980s city pulled into another dimension. Producer, programmer, and tech artist: Camrynn Zumwalt.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
     <link rel="stylesheet" href="styles.css">
+
     <style>
-        .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #29242d; border-radius: 12px; overflow: hidden; }
-        .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .caption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
         .lore { display: grid; gap: 14px; margin-top: 14px; }
         .lore-card { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 20px 22px; }
         .lore-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
@@ -39,7 +36,6 @@
     </header>
 
     <main class="wrap project-layout">
-
         <aside class="project-sidebar">
             <div class="sidebar-heading">Projects</div>
             <nav aria-label="Project navigation">
@@ -50,10 +46,16 @@
         </aside>
 
         <div class="project-content">
-
-            <div class="eyebrow">Project · In Development</div>
+            <div class="eyebrow">Project · In development</div>
             <h1>Welcome to Terror City</h1>
-            <p class="subtitle">Producer · Programmer · Tech Artist</p>
+            <p class="tagline">A crime-solving game set in a city pulled into another dimension.</p>
+
+            <dl class="glance">
+                <div><dt>Role</dt><dd>Producer · Programmer · Tech Artist</dd></div>
+                <div><dt>Tools</dt><dd>Unreal Engine</dd></div>
+                <div><dt>Context</dt><dd>Personal Project</dd></div>
+                <div><dt>Status</dt><dd>In Development</dd></div>
+            </dl>
 
             <p class="intro">
                 In the mid-80s, the city of Glenfield disappeared, pulled into another dimension called Subspace.
@@ -61,6 +63,14 @@
                 You're a Freelancer, a licensed private citizen who solves crimes for the city's factions, and you quickly
                 get wrapped up in a citywide conspiracy revolving around a gang of "Killers."
             </p>
+
+            <section class="section">
+                <h2>What I built</h2>
+                <ul class="contribs">
+                <li><strong>Tech art:</strong> a VHS-style visual effect, shown in the video below.</li>
+                </ul>
+            </section>
+            <!-- To expand this into a full case study, add short sections below: the problem, how I solved it (with a diagram or screenshot), and the result. -->
 
             <section class="section" id="tech-art">
                 <h2>Tech art: VHS effect</h2>

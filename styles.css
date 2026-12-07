@@ -297,3 +297,54 @@ footer {
 }
 
 .footer-links { margin-bottom: 8px; font-size: .92rem; }
+
+/* ---------- Shared project-page template pieces ---------- */
+.tagline { color: var(--muted); font-size: 1.1rem; margin: 0 0 6px; }
+
+.glance {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 20px 0 22px;
+    padding: 0;
+}
+
+.glance > div {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.glance dt {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 3px;
+}
+
+.glance dd { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.4; }
+
+.contribs { margin: 0; padding-left: 20px; color: var(--muted); max-width: 760px; }
+.contribs li { margin: 0 0 8px; }
+.contribs strong { color: var(--ink); }
+
+.section-desc { color: var(--muted); margin: -4px 0 18px; }
+
+.video,
+.embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #29242d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video iframe, .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.caption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+.caption strong { display: block; color: var(--ink); margin-bottom: 3px; }
