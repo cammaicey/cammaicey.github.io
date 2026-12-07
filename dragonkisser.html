@@ -36,6 +36,14 @@
         .media-card { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
         .media-card .embed { border-radius: 0; }
         .media-card .caption { padding: 12px 14px; margin: 0; }
+
+        .tech-breakdown { display: grid; gap: 18px; }
+        .tech-item { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr); gap: 18px; align-items: start; }
+        .tech-item:nth-child(even) .tech-image { order: 2; }
+        .tech-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; }
+        .tech-copy h3 { margin: 0 0 8px; }
+        .tech-copy p { margin-top: 0; }
+        @media (max-width: 700px) { .tech-item { grid-template-columns: 1fr; } .tech-item:nth-child(even) .tech-image { order: initial; } }
     </style>
 </head>
 
@@ -94,7 +102,50 @@
                 <li><strong>Her Animation Blueprint</strong>, with procedural animation for her neck, head, and eyes.</li>
                 </ul>
             </section>
-            <!-- To expand this into a full case study, add short sections below: the problem, how I solved it (with a diagram or screenshot), and the result. -->
+            <section class="section">
+                <h2>Boss AI &amp; Attack Design</h2>
+                <p class="section-desc">I developed Luciana's boss AI using Unreal Engine State Trees and Behavior Trees, structuring the encounter into three increasingly intense phases.</p>
+                <div class="tech-breakdown">
+                    <article class="tech-item">
+                        <img class="tech-image" src="media/pictures/Phase1Overview.webp" alt="Luciana's Phase 1 State Tree, showing phase checks and randomized route selection" loading="lazy">
+                        <div class="tech-copy">
+                            <h3>Three-Phase Encounter</h3>
+                            <p>Each phase has its own attack routes. The State Tree checks phase conditions and selects an available route at random.</p>
+                            <h3>Randomized Attack Routes</h3>
+                            <p>I used boolean tracking to mark routes as played and prevent them from repeating until all available routes have been used. When the routes reset, the currently active route remains disabled, preventing back-to-back repetition.</p>
+                        </div>
+                    </article>
+                    <article class="tech-item">
+                        <img class="tech-image" src="media/pictures/Phase1Route3.webp" alt="Luciana's State Tree attack route, with attacks, timed waits, and route completion" loading="lazy">
+                        <div class="tech-copy">
+                            <h3>Attack Route Execution</h3>
+                            <p>Individual routes are composed of attacks and timed waits. Each route disables itself upon completion and returns control to the route-selection logic.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Technical Animation &amp; Animation Blueprint</h2>
+                <p class="section-desc">I developed Luciana's Animation Blueprint, using procedural look-at logic and animation layering to support gameplay reactions and movement.</p>
+                <div class="tech-breakdown">
+                    <article class="tech-item">
+                        <img class="tech-image" src="media/pictures/NeckHeadEyesLogic.webp" alt="Procedural Animation Blueprint logic for Luciana's head, neck, and eyes" loading="lazy">
+                        <div class="tech-copy">
+                            <h3>Procedural Look-at System</h3>
+                            <p>I implemented a series of look-at nodes to manipulate Luciana's head, neck, and eyes so she could look toward Domingo while maintaining the desired pose.</p>
+                        </div>
+                    </article>
+                    <article class="tech-item">
+                        <img class="tech-image" src="media/pictures/AnimLayering.webp" alt="Animation Blueprint layering using full-body, upper-body, and head slots" loading="lazy">
+                        <div class="tech-copy">
+                            <h3>Animation Layering</h3>
+                            <p>I used animation slots and slot groups to layer animations while preserving the underlying pose. This allowed facial reactions to play without interrupting the current body animation, and supported directional movement while maintaining necessary posing.</p>
+                            <p>The setup combines full-body, upper-body, and head logic to meet these animation requirements.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
             <section class="section">
                 <h2>Featured coverage</h2>
