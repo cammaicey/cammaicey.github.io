@@ -124,16 +124,24 @@
                         <button class="tech-image-link" type="button" data-full-image="media/pictures/Phase1Overview.png" aria-label="View enlarged image"><img class="tech-image" src="media/pictures/Phase1Overview.png" alt="Luciana's Phase 1 State Tree, showing phase checks and randomized route selection" loading="lazy"></button>
                         <div class="tech-copy">
                             <h3>Three-Phase Encounter</h3>
-                            <p>Each phase has its own attack routes. The State Tree checks phase conditions and selects an available route at random.</p>
+                            <p>Luciana has three different attack phases with each phase having its own "routes." 
+                                The State Tree checks whether or not we should be in the current phase and then chooses a route randomly with a constrait.
+
+                            </p>
                             <h3>Randomized Attack Routes</h3>
-                            <p>I used boolean tracking to mark routes as played and prevent them from repeating until all available routes have been used. When the routes reset, the currently active route remains disabled, preventing back-to-back repetition.</p>
+                            <p>Starting out all routes are marked as being playable using a boolean. 
+                                This descision allows for random selection without back to back repition of routes.
+                            </p>
                         </div>
                     </article>
                     <article class="tech-item">
                         <button class="tech-image-link" type="button" data-full-image="media/pictures/Phase1Route3.png" aria-label="View enlarged image"><img class="tech-image" src="media/pictures/Phase1Route3.png" alt="Luciana's State Tree attack route, with attacks, timed waits, and route completion" loading="lazy"></button>
                         <div class="tech-copy">
                             <h3>Attack Route Execution</h3>
-                            <p>Individual routes are composed of attacks and timed waits. Each route disables itself upon completion and returns control to the route-selection logic.</p>
+                            <p>Individual routes contain attack tasks, waits, and a disable route task. 
+                                The attack and wait tasks allow for variation between phases.
+                                Disabling a route simply flips the boolean value so that when we go to pick a new route, the one that just played is not played again.
+                            </p>
                         </div>
                     </article>
                 </div>
