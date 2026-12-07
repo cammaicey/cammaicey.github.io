@@ -4,12 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Welcome to Terror City | Camrynn Zumwalt</title>
-    <meta name="description" content="Welcome to Terror City, a game in development by Camrynn Zumwalt, who is producer, programmer, and tech artist on the project.">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Welcome to Terror City: a game set in a 1980s city pulled into another dimension, where you work as a freelance crime solver. Camrynn Zumwalt is producer, programmer, and tech artist.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Welcome to Terror City | Camrynn Zumwalt">
-    <meta property="og:description" content="A game in development. Producer, programmer, and tech artist: Camrynn Zumwalt.">
+    <meta property="og:description" content="A game set in a 1980s city pulled into another dimension. Producer, programmer, and tech artist: Camrynn Zumwalt.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #29242d; border-radius: 12px; overflow: hidden; }
+        .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .caption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+        .lore { display: grid; gap: 14px; margin-top: 14px; }
+        .lore-card { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 20px 22px; }
+        .lore-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+        .lore-card p { margin: 0 0 10px; color: var(--muted); }
+        .lore-card p:last-child { margin-bottom: 0; }
+        .lore-card strong { color: var(--ink); }
+    </style>
 </head>
 
 <body>
@@ -43,14 +55,64 @@
             <h1>Welcome to Terror City</h1>
             <p class="subtitle">Producer · Programmer · Tech Artist</p>
 
-            <!-- EDITABLE DESCRIPTION: replace this paragraph when ready to share more about the project. -->
             <p class="intro">
-                A project I'm currently working on. More details coming soon.
+                In the mid-80s, the city of Glenfield disappeared, pulled into another dimension called Subspace.
+                Now it's Terror City, a place where anything is possible and the residents still try to live normal lives.
+                You're a Freelancer, a licensed private citizen who solves crimes for the city's factions, and you quickly
+                get wrapped up in a citywide conspiracy revolving around a gang of "Killers."
             </p>
 
-            <section class="focus-sections" aria-label="Project focus">
-                <div class="focus-section"><h2>Programming</h2></div>
-                <div class="focus-section"><h2>Design</h2></div>
+            <section class="section" id="tech-art">
+                <h2>Tech art: VHS effect</h2>
+                <div class="video">
+                    <video controls muted loop playsinline preload="metadata" poster="media/pictures/terrorcity-vhs-poster.jpg">
+                        <source src="media/videos/terrorcity-vhs-effect.mp4" type="video/mp4">
+                        Your browser doesn't support embedded video.
+                    </video>
+                </div>
+                <p class="caption">Work-in-progress test of the game's VHS look, with film grain, color fringing, and glitching bands.</p>
+            </section>
+
+            <section class="section" id="about-game">
+                <h2>About the game</h2>
+                <div class="lore">
+
+                    <div class="lore-card">
+                        <h3>What is Terror City?</h3>
+                        <p>
+                            Subspace is a fold between realities, a kind of dimensional static between the channels of our world and the next.
+                            The sky and environment are warped and glitching, while the sunless sky shimmers in purples and pinks.
+                            Warped anomalies toy with the mortal residents of this new world.
+                        </p>
+                        <p>
+                            Still, people wake up, get their morning coffee, and go to work. Their job may involve feeding trash to the hungry maw
+                            of an Elder God, but they get paid to do it all the same.
+                        </p>
+                    </div>
+
+                    <div class="lore-card">
+                        <h3>Who runs this place?</h3>
+                        <p>
+                            Nobody is truly in charge. The city is divided into districts, governed by different factions, and every district has its own rules.
+                        </p>
+                        <p>
+                            <strong>Mayor Carpenter and his Enforcers</strong> govern Main Street and the districts around it, the most "normal" faction in the city.<br>
+                            <strong>The Cult of the Black Goat</strong> has overtaken Central Park and raids the city for sacrifices to their lord.<br>
+                            <strong>CECIL</strong>, a rogue AI born when the servers beneath the old Glenfield mall melded into a single supercomputer, owns the Midnight Mall.<br>
+                            <strong>The Dukes of the Red Line</strong>, vampires, oversee a den of gambling and drugs along the Red Line, the city's answer to Las Vegas.
+                        </p>
+                    </div>
+
+                    <div class="lore-card">
+                        <h3>Who are you?</h3>
+                        <p>
+                            There is far too much crime in Terror City for any police force to handle, so the factions outsource the work to Freelancers.
+                            Figure out who committed a grisly murder and report it to a local Enforcer for a Requisition Slip. Find where escaped sacrifices
+                            fled and report to a Cult Inquisitor for a couple of golden coins blessed by the Black Goat himself.
+                        </p>
+                    </div>
+
+                </div>
             </section>
 
         </div>
