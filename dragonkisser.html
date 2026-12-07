@@ -1,123 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Dragon Kisser | Camrynn Zumwalt</title>
+    <meta name="description" content="Dragon Kisser, a boss-fight game on Steam. Camrynn Zumwalt built the boss Luciana's AI and technical animation.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dragon Kisser | Camrynn Zumwalt">
+    <meta property="og:description" content="A boss-fight game on Steam. Boss AI and technical animation by Camrynn Zumwalt.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
 
     <style>
-        :root {
-            --bg: #121116;
-            --paper: #1c1921;
-            --ink: #eeeaf1;
-            --muted: #aaa1b0;
-            --line: #37303d;
-            --accent: #a58acb;
-            --accentp: #30273b;
+        .project-content { position: relative; isolation: isolate; }
+
+        .project-content::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("media/pictures/dk-poster.jpg");
+            background-size: contain;
+            background-position: center top;
+            background-repeat: no-repeat;
+            opacity: .045;
+            pointer-events: none;
+            z-index: -1;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        .project-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .project-title-row h1 { margin: 8px 0; }
+        .steam-title-button { padding: 8px 12px; font-size: .88rem; white-space: nowrap; }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .wrap {
-            width: min(1000px, calc(100% - 40px));
-            margin: auto;
-        }
-
-        header {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        header a {
-            color: var(--muted);
-        }
-
-        main {
-            padding: 32px 0;
-        }
-
-        h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            letter-spacing: -.04em;
-            line-height: 1.1;
-            margin: 8px 0;
-        }
-
-        .eyebrow {
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: .13em;
-            font-size: .8rem;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            margin-bottom: 22px;
-        }
-
-        .intro {
-            font-size: 1.1rem;
-            color: var(--muted);
-            max-width: 760px;
-        }
-
-        .section {
-            margin-top: 42px;
-        }
-
-        .section h2 {
-            font-size: 1.35rem;
-            margin: 0 0 14px;
-        }
-
-        .section-desc {
-            color: var(--muted);
-            margin: -4px 0 18px;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 22px 0;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 15px;
-            border-radius: 8px;
-            border: 1px solid var(--line);
-            background: var(--paper);
-            color: var(--ink);
-            font-size: .93rem;
-        }
-
-        .button.primary {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
+        .section-desc { color: var(--muted); margin: -4px 0 18px; }
 
         .featured {
             background: var(--paper);
@@ -134,13 +48,10 @@
             flex-wrap: wrap;
         }
 
-        .feature-title h3 {
-            margin: 0;
-            font-size: 1.12rem;
-        }
+        .feature-title h3 { margin: 0; font-size: 1.12rem; }
 
         .feature-label {
-            background: var(--accentp);
+            background: var(--accent-light);
             color: var(--accent);
             padding: 4px 9px;
             border-radius: 6px;
@@ -156,19 +67,9 @@
             overflow: hidden;
         }
 
-        .embed iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+        .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 
         .media-card {
             background: var(--paper);
@@ -177,11 +78,7 @@
             overflow: hidden;
         }
 
-        .media-card img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
+        .media-card img { display: block; width: 100%; height: auto; }
 
         .media-placeholder {
             aspect-ratio: 16 / 9;
@@ -195,136 +92,18 @@
             font-size: .9rem;
         }
 
-        .caption {
-            padding: 12px 14px;
-            color: var(--muted);
-            font-size: .9rem;
-        }
+        .caption { padding: 12px 14px; color: var(--muted); font-size: .9rem; }
+        .caption strong { display: block; color: var(--ink); margin-bottom: 3px; }
 
-        .caption strong {
-            display: block;
-            color: var(--ink);
-            margin-bottom: 3px;
-        }
-
-        .videos .media-card .embed {
-            border-radius: 0;
-        }
-
-        .info {
-            margin-top: 38px;
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 11px;
-            padding: 22px;
-            color: var(--muted);
-        }
-
-        .info h2 {
-            margin: 0 0 12px;
-            font-size: 1.2rem;
-            color: var(--ink);
-        }
-
-        .info strong {
-            color: var(--ink);
-        }
-
-        .tips {
-            border-left: 3px solid var(--accent);
-            background: #30273b;
-            padding: 14px 16px;
-            color: #c2b4d4;
-            border-radius: 0 8px 8px 0;
-            font-size: .92rem;
-        }
-
-        .tips code {
-            background: var(--paper);
-            padding: 2px 4px;
-            border-radius: 4px;
-        }
-
-        footer {
-            border-top: 1px solid var(--line);
-            padding: 26px 0;
-            color: var(--muted);
-            font-size: .9rem;
-        }
-
-        @media (max-width: 600px) {
-            main {
-                padding: 24px 0;
-            }
-
-            .featured {
-                padding: 16px;
-            }
-        }
-    
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-weight: 700;
-            letter-spacing: .02em;
-        }
-
-        .brand-role{font-weight:500;letter-spacing:0;color:var(--muted);font-size:.78rem;white-space:nowrap;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}.brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: .94rem;
-        }
-
-        .nav-links a.active {
-            color: var(--accent);
-            font-weight: 700;
-            background: rgba(165, 138, 203, 0.16);
-            padding: 6px 10px;
-            border-radius: 8px;
-        }
-
-        .project-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.project-title-row h1{margin:8px 0}.steam-title-button{padding:8px 12px;font-size:.88rem;white-space:nowrap}
-    .project-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}.project-sidebar{position:sticky;top:24px;margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}.sidebar-heading{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted);padding:4px 8px 9px}.project-sidebar nav{display:flex;flex-direction:column;gap:4px}.project-sidebar nav a{display:block;color:var(--muted);padding:8px 9px;border-radius:7px;font-size:.92rem;line-height:1.35}.project-sidebar nav a:hover{background:var(--accentp, #30273b);color:var(--accent);text-decoration:none}.project-sidebar nav a.active{background:var(--accentp, #30273b);color:var(--accent);font-weight:700}.project-content{min-width:0;position:relative;isolation:isolate}.project-content::before{content:"";position:absolute;inset:0;background-image:url("media/pictures/dk-poster.jpg");background-size:contain;background-position:center top;background-repeat:no-repeat;opacity:.045;pointer-events:none;z-index:-1}.project-main-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}.project-video-sidebar{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}.project-video-sidebar .section{margin-top:0}@media(max-width:1000px){.project-main-grid{grid-template-columns:minmax(0,1fr) 280px;gap:20px}}@media(max-width:800px){.project-layout{grid-template-columns:1fr;gap:16px}.project-sidebar{position:static;margin:0;padding:10px}.project-sidebar nav{flex-direction:row;flex-wrap:wrap}.project-sidebar nav a{font-size:.82rem;padding:7px 9px}.project-content{min-width:0}.project-main-grid{grid-template-columns:1fr}.project-video-sidebar{position:static}}
-        /* Mobile header layout */
-        @media (max-width: 700px) {
-            header { padding: 14px 0; }
-            .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
-            .brand { flex-wrap: wrap; max-width: 100%; }
-            .brand-role { white-space: normal; }
-            .nav-links { flex-wrap: wrap; gap: 10px 14px; }
-        }
-
-.focus-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 10px}.focus-section{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:18px}.focus-section h2{margin:0;font-size:1.2rem}@media(max-width:600px){.focus-sections{grid-template-columns:1fr}}
-</style>
+        .videos .media-card .embed { border-radius: 0; }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
     <header>
         <div class="wrap nav">
-            <div class="brand"><img src="media/pictures/linkedinpfp.png" alt="Profile photo">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></div>
+            <a class="brand" href="index.html"><img src="media/pictures/linkedinpfp.png" alt="">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="projects.html" aria-current="page" class="active">Projects</a>
@@ -334,207 +113,151 @@
         </div>
     </header>
 
-    <!-- Main content -->
-    <main class="wrap project-layout"><aside class="project-sidebar"><div class="sidebar-heading">Projects</div><nav aria-label="Project navigation"><a href="dragonkisser.html" class="active" aria-current="page">Dragon Kisser</a><a href="terrorcity.html">Welcome to Terror City</a><a href="nukedbynoon.html">Nuked by Noon</a></nav></aside><div class="project-content">
+    <main class="wrap project-layout">
+        <aside class="project-sidebar">
+            <div class="sidebar-heading">Projects</div>
+            <nav aria-label="Project navigation">
+                <a href="dragonkisser.html" class="active" aria-current="page">Dragon Kisser</a>
+                <a href="terrorcity.html">Welcome to Terror City</a>
+                <a href="nukedbynoon.html">Nuked by Noon</a>
+            </nav>
+        </aside>
 
-        <!-- Project introduction -->
-        <div class="eyebrow">Senior Capstone · Luciana</div>
+        <div class="project-content">
 
-        <div class="project-title-row"><h1>Dragon Kisser</h1><a class="button primary steam-title-button" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">View on Steam ↗</a></div>
+            <div class="eyebrow">Senior Capstone · Luciana</div>
 
-        <p class="subtitle">
-            Gameplay Programmer · Boss AI & Technical Animation
-        </p>
-
-        <p class="intro">
-            Dragon Kisser follows Domingo the chicken as he attempts to
-            romance the dragon Luciana through a boss fight, dancing,
-            and minigames. I worked on Luciana, contributing her AI
-            and animation systems. This page gathers gameplay footage,
-            playthroughs, screenshots, and technical breakdowns.
-        </p>
-<section class="focus-sections" aria-label="Project focus"><div class="focus-section"><h2>Programming</h2></div><div class="focus-section"><h2>Design</h2></div></section>
-<div class="project-main-grid"><div class="project-main-content">
-
-
- 
-
-        <!-- Screenshots -->
-        <section class="section">
-
-            <h2>Screenshots & gallery</h2>
-
-            <p class="section-desc">
-                Gameplay shots, AI debugging, animation setup, and
-                behind-the-scenes technical images. Replace placeholders
-                with your images when ready.
-            </p>
-
-            <div class="grid">
-
-                <!-- Gameplay -->
-                <article class="media-card">
-
-                    <div class="media-placeholder">
-                        Gameplay screenshot placeholder
-                    </div>
-
-                    <div class="caption">
-                        <strong>Gameplay</strong>
-                        Boss encounter / player perspective
-                    </div>
-
-                </article>
-
-                <!-- AI -->
-                <article class="media-card">
-
-                    <div class="media-placeholder">
-                        AI / State Tree image placeholder
-                    </div>
-
-                    <div class="caption">
-                        <strong>Boss AI</strong>
-                        Luciana's state logic
-                    </div>
-
-                </article>
-
-                <!-- Animation -->
-                <article class="media-card">
-
-                    <div class="media-placeholder">
-                        Animation image placeholder
-                    </div>
-
-                    <div class="caption">
-                        <strong>Technical animation</strong>
-                        Procedural look-at and neck setup
-                    </div>
-
-                </article>
-
-                <!-- Development -->
-                <article class="media-card">
-
-                    <div class="media-placeholder">
-                        Behind-the-scenes placeholder
-                    </div>
-
-                    <div class="caption">
-                        <strong>Development process</strong>
-                        Tools, debug views, iteration
-                    </div>
-
-                </article>
-
+            <div class="project-title-row">
+                <h1>Dragon Kisser</h1>
+                <a class="button primary steam-title-button" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">View on Steam ↗</a>
             </div>
-        </section>
 
-</div><aside class="project-video-sidebar">        <!-- Featured coverage -->
-        <section class="section">
+            <p class="subtitle">Gameplay Programmer · Boss AI &amp; Technical Animation</p>
 
-            <h2>Featured coverage</h2>
-
-            <p class="section-desc">
-                Dragon Kisser is featured in an Iron Pineapple video,
-                a well known soulslike gaming YouTuber. Jump to the
-                game's segment below.
+            <p class="intro">
+                Dragon Kisser follows Domingo the chicken as he attempts to
+                romance the dragon Luciana through a boss fight, dancing,
+                and minigames. I worked on Luciana, contributing her AI
+                and animation systems. This page gathers gameplay footage,
+                playthroughs, and technical breakdowns.
             </p>
 
-            <div class="featured">
+            <section class="focus-sections" aria-label="Project focus">
+                <div class="focus-section"><h2>Programming</h2></div>
+                <div class="focus-section"><h2>Design</h2></div>
+            </section>
 
-                <div class="feature-title">
-                    <h3>Iron Pineapple</h3>
+            <!-- Featured coverage -->
+            <section class="section">
+                <h2>Featured coverage</h2>
+                <p class="section-desc">
+                    Dragon Kisser is featured in an Iron Pineapple video,
+                    a well known soulslike gaming YouTuber. Jump to the
+                    game's segment below.
+                </p>
 
-                    <span class="feature-label">
-                        Featured playthrough / coverage
-                    </span>
-                </div>
+                <div class="featured">
+                    <div class="feature-title">
+                        <h3>Iron Pineapple</h3>
+                        <span class="feature-label">Featured playthrough / coverage</span>
+                    </div>
 
-                <div class="embed" style="margin-top: 14px">
-                    <iframe referrerpolicy="strict-origin-when-cross-origin"
-                        src="https://www.youtube.com/embed/I_-Q3KZtScw?start=3202"
-                        title="Iron Pineapple plays Dragon Kisser - Steam Dumpster Diving"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                        loading="lazy"
-                    ></iframe>
-                </div>
-
-                <div class="caption">
-                    Full episode · Dragon Kisser segment starts around 53:22 ·
-                    <a
-                        href="https://www.youtube.com/watch?v=I_-Q3KZtScw&t=3202s"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Open on YouTube
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Community videos -->
-        <section class="section">
-
-            <h2>Other notable videos</h2>
-
-            <p class="section-desc">
-                Community playthroughs, creators, streams, and videos
-                featuring the game.
-            </p>
-
-            <div class="grid videos">
-
-                <!-- CrankyTemplar -->
-                <article class="media-card">
-
-                    <div class="embed">
+                    <div class="embed" style="margin-top: 14px">
                         <iframe referrerpolicy="strict-origin-when-cross-origin"
-                            src="https://www.youtube.com/embed/Nm60rMTYvXs"
-                            title="Dragon Kisser Playthrough by CrankyTemplar"
+                            src="https://www.youtube.com/embed/I_-Q3KZtScw?start=3202"
+                            title="Iron Pineapple plays Dragon Kisser - Steam Dumpster Diving"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowfullscreen
                             loading="lazy"
                         ></iframe>
                     </div>
 
                     <div class="caption">
-                        <strong>CrankyTemplar — Dragon Kisser Playthrough (No Damage)</strong>
-                        Community playthrough
+                        Full episode · Dragon Kisser segment starts around 53:22 ·
+                        <a href="https://www.youtube.com/watch?v=I_-Q3KZtScw&amp;t=3202s" target="_blank" rel="noreferrer">Open on YouTube</a>
                     </div>
+                </div>
+            </section>
 
-                </article>
+            <!-- Community videos -->
+            <section class="section">
+                <h2>Other notable videos</h2>
+                <p class="section-desc">
+                    Community playthroughs, creators, streams, and videos
+                    featuring the game.
+                </p>
 
-                <!-- Indie Games Hub trailer -->
-                <article class="media-card">
+                <div class="grid videos">
 
-                    <div class="embed">
-                        <iframe referrerpolicy="strict-origin-when-cross-origin"
-                            src="https://www.youtube.com/embed/eAbx3w8wqQs"
-                            title="Dragon Kisser Official Launch Trailer by Indie Games Hub"
-                            allowfullscreen
-                            loading="lazy"
-                        ></iframe>
-                    </div>
+                    <article class="media-card">
+                        <div class="embed">
+                            <iframe referrerpolicy="strict-origin-when-cross-origin"
+                                src="https://www.youtube.com/embed/Nm60rMTYvXs"
+                                title="Dragon Kisser Playthrough by CrankyTemplar"
+                                allowfullscreen
+                                loading="lazy"
+                            ></iframe>
+                        </div>
+                        <div class="caption">
+                            <strong>CrankyTemplar — Dragon Kisser Playthrough (No Damage)</strong>
+                            Community playthrough
+                        </div>
+                    </article>
 
-                    <div class="caption">
-                        <strong>Indie Games Hub — Dragon Kisser Official Launch Trailer</strong>
-                        Reposted Trailer
-                    </div>
+                    <article class="media-card">
+                        <div class="embed">
+                            <iframe referrerpolicy="strict-origin-when-cross-origin"
+                                src="https://www.youtube.com/embed/eAbx3w8wqQs"
+                                title="Dragon Kisser Official Launch Trailer by Indie Games Hub"
+                                allowfullscreen
+                                loading="lazy"
+                            ></iframe>
+                        </div>
+                        <div class="caption">
+                            <strong>Indie Games Hub — Dragon Kisser Official Launch Trailer</strong>
+                            Reposted trailer
+                        </div>
+                    </article>
 
-                </article>
+                </div>
+            </section>
 
-            </div>
-        </section>
+            <!--
+            SCREENSHOT GALLERY (hidden until you have real images).
+            To show it, remove this comment wrapper and replace each
+            placeholder <div> with <img src="media/pictures/your-image.jpg" alt="...">.
 
-</aside></div>    </div></main>
+            <section class="section">
+                <h2>Screenshots &amp; gallery</h2>
+                <div class="grid">
+                    <article class="media-card">
+                        <div class="media-placeholder">Gameplay screenshot</div>
+                        <div class="caption"><strong>Gameplay</strong>Boss encounter / player perspective</div>
+                    </article>
+                    <article class="media-card">
+                        <div class="media-placeholder">AI / State Tree image</div>
+                        <div class="caption"><strong>Boss AI</strong>Luciana's state logic</div>
+                    </article>
+                    <article class="media-card">
+                        <div class="media-placeholder">Animation image</div>
+                        <div class="caption"><strong>Technical animation</strong>Procedural look-at and neck setup</div>
+                    </article>
+                </div>
+            </section>
+            -->
 
-    <!-- Footer -->
+        </div>
+    </main>
+
     <footer>
         <div class="wrap">
-            © <span id="year"></span> Camrynn Zumwalt · Built with HTML & CSS · GitHub Pages
+            <div class="footer-links">
+                <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">LinkedIn</a> ·
+                <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">GitHub</a> ·
+                <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">YouTube</a>
+            </div>
+            © <span id="year"></span> Camrynn Zumwalt · Built with HTML &amp; CSS · GitHub Pages
         </div>
     </footer>
 

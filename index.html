@@ -3,305 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Camrynn Zumwalt | Gameplay Programmer</title>
-
     <meta name="description" content="Camrynn Zumwalt — gameplay programmer focused on game AI and systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Camrynn Zumwalt | Gameplay Programmer">
+    <meta property="og:description" content="Gameplay programmer focused on game AI and systems. Creator of Dragon Kisser.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
 
     <style>
-        :root {
-            --bg: #121116;
-            --paper: #1c1921;
-            --ink: #eeeaf1;
-            --muted: #aaa1b0;
-            --line: #37303d;
-            --accent: #a58acb;
-            --accent-light: #30273b;
-            --max: 1040px;
-        }
+        .hero { padding: 30px 0 24px; }
+        .hero .lead { margin-bottom: 20px; }
+        .hero .skill-list { max-width: 660px; margin-bottom: 24px; }
 
-        * {
-            box-sizing: border-box;
-        }
+        section { padding: 26px 0; }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .wrap {
-            width: min(var(--max), calc(100% - 40px));
-            margin: auto;
-        }
-
-        header {
-            padding: 28px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-weight: 700;
-            letter-spacing: .02em;
-        }
-
-        .brand-role{font-weight:500;letter-spacing:0;color:var(--muted);font-size:.78rem;white-space:nowrap;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}.brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .nav a {
-            color: var(--muted);
-            font-size: .94rem;
-        }
-
-        .hero {
-            padding: 30px 0 24px;
-        }
-
-        .eyebrow {
-            font-size: .8rem;
-            text-transform: uppercase;
-            letter-spacing: .14em;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        h1 {
-            font-size: clamp(2.2rem, 5vw, 4.3rem);
-            line-height: 1.08;
-            letter-spacing: -.045em;
-            margin: 14px 0 12px;
-            font-weight: 750;
-        }
-
-        .lead {
-            max-width: 660px;
-            font-size: 1.13rem;
-            color: var(--muted);
-            margin: 0 0 24px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--line);
-            background: var(--paper);
-            color: var(--ink);
-            font-size: .94rem;
-        }
-
-        .button.primary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: white;
-        }
-
-        section {
-            padding: 26px 0;
-        }
-
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        h2 {
-            font-size: 1.45rem;
-            letter-spacing: -.025em;
-            margin: 0;
-        }
-
-        .hint {
-            color: var(--muted);
-            font-size: .9rem;
-        }
-
-        . {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        .project {
-            padding: 24px;
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-        }
-
-        .project h3 {
-            margin: 0;
-            font-size: 1.22rem;
-        }
-
-        .project-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
-        }
-
-        .meta {
-            color: var(--muted);
-            font-size: .88rem;
-        }
-
-        .project p {
-            margin: 12px 0;
-            color: var(--muted);
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin: 14px 0;
-        }
-
-        .tag {
-            font-size: .8rem;
-            color: var(--muted);
-            background: #25212b;
-            border-radius: 5px;
-            padding: 4px 9px;
-        }
-
-        .project-link {
-            font-weight: 600;
-        }
-
-        .project-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-        }
+        .section-head { margin-bottom: 18px; }
 
         .project.featured {
-            border-color: #494052;
-        }
-
-        .button.small {
-            padding: 7px 12px;
-            font-size: .86rem;
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            gap: 30px;
-        }
-
-        .plain-card {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 22px;
-        }
-
-        .plain-card p {
-            margin: 0;
-            color: var(--muted);
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill {
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 6px 10px;
-            color: var(--muted);
-            font-size: .88rem;
-        }
-
-        .details {
-            margin: 0;
-            color: var(--muted);
-        }
-
-        .details strong {
-            color: var(--ink);
-        }
-
-        footer {
-            padding: 32px 0 40px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: .85rem;
-        }
-
-        @media (max-width: 700px) {
-            .hero {
-                padding: 24px 0 20px;
-            }
-
-            .two-col {
-                grid-template-columns: 1fr;
-            }
-
-            .project {
-                padding: 18px;
-            }
-
-            .nav {
-                align-items: flex-start;
-            }
-        }
-
-        .project.featured {
-            padding: 0;
-            overflow: hidden;
             display: grid;
             grid-template-columns: minmax(280px, 42%) 1fr;
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid #494052;
+            border-radius: 12px;
             transition: transform .18s ease, box-shadow .18s ease;
-            border-color: #494052;
         }
 
         .project.featured:hover {
@@ -312,7 +38,7 @@
         .featured-image {
             display: block;
             min-height: 100%;
-            background: #30273b;
+            background: var(--accent-light);
             overflow: hidden;
         }
 
@@ -325,100 +51,38 @@
             object-position: center;
         }
 
-        .featured-content {
-            padding: 25px 26px;
-        }
+        .featured-content { padding: 25px 26px; }
 
-        .featured-content h3 {
-            font-size: 1.45rem;
-        }
-
-        .featured-content .project-main-link {
-            display: block;
-            color: inherit;
-        }
-
-        .featured-content .project-main-link:hover {
-            text-decoration: none;
-        }
-
-        .featured-content .project-main-link:hover h3 {
-            color: var(--accent);
-        }
-
-        .featured-content .project-main-link p {
-            margin-top: 10px;
-        }
-
-        .featured-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .project.featured .project-actions {
-            margin-top: 12px;
-        }
-
-        .project.featured .project-actions .button {
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 700px) {
-            .project.featured {
-                grid-template-columns: 1fr;
-            }
-
-            .featured-image img {
-                min-height: 190px;
-                max-height: 250px;
-            }
-
-            .featured-content {
-                padding: 20px;
-            }
-        }
-    
-        .nav-links {
+        .project-top {
             display: flex;
-            align-items: center;
-            gap: 18px;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
         }
 
-        .nav-links a {
-            color: var(--muted);
-            font-size: .94rem;
-        }
+        .featured-content h3 { margin: 0; font-size: 1.45rem; }
+        .meta { color: var(--muted); font-size: .88rem; }
 
-        .nav-links a.active {
-            color: var(--accent);
-            font-weight: 700;
-            background: rgba(165, 138, 203, 0.16);
-            padding: 6px 10px;
-            border-radius: 8px;
-        }
+        .project-main-link { display: block; color: inherit; }
+        .project-main-link:hover { text-decoration: none; }
+        .project-main-link:hover h3 { color: var(--accent); }
+        .project-main-link p { margin: 10px 0; color: var(--muted); }
 
-    
-        /* Mobile header layout */
         @media (max-width: 700px) {
-            header { padding: 14px 0; }
-            .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
-            .brand { flex-wrap: wrap; max-width: 100%; }
-            .brand-role { white-space: normal; }
-            .nav-links { flex-wrap: wrap; gap: 10px 14px; }
+            .hero { padding: 24px 0 20px; }
+            .project.featured { grid-template-columns: 1fr; }
+            .featured-image img { min-height: 190px; max-height: 250px; }
+            .featured-content { padding: 20px; }
         }
-</style>
+    </style>
 </head>
 
 <body>
 
     <header>
         <div class="wrap nav">
-            <div class="brand"><img src="media/pictures/linkedinpfp.png" alt="Profile photo">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></div>
+            <a class="brand" href="index.html"><img src="media/pictures/linkedinpfp.png" alt="">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html" aria-current="page" class="active">Home</a>
                 <a href="projects.html">Projects</a>
@@ -431,67 +95,81 @@
     <main class="wrap">
 
         <section class="hero">
-            
-
             <h1>Building memorable experiences.</h1>
+            <p class="lead">
+                Gameplay programmer building boss and enemy AI in Unreal Engine.
+                I'm studying Computer Science at Brigham Young University and recently shipped Dragon Kisser on Steam.
+            </p>
+            <div class="skill-list">
+                <span class="skill">Unreal Engine</span>
+                <span class="skill">State Trees</span>
+                <span class="skill">Behavior Trees</span>
+                <span class="skill">AI Perception</span>
+                <span class="skill">Technical Animation</span>
+                <span class="skill">Perforce</span>
+            </div>
             <div class="buttons">
                 <a class="button primary" href="contact.html">Contact me</a>
-
+                <a class="button" href="projects.html">View projects</a>
+                <!-- RESUME: add resume.pdf to the repo root, then delete these comment markers.
+                <a class="button" href="resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+                -->
                 <a class="button" href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
         </section>
 
-        <section id="">
-
+        <section>
             <div class="section-head">
-                <h2>Featured Project(s)</h2>
+                <h2>Featured Project</h2>
             </div>
 
-            <div class="projects">
+            <article class="project featured">
 
-                <article class="project featured">
+                <a class="featured-image" href="dragonkisser.html" aria-label="Open the Dragon Kisser project showcase">
+                    <img src="media/pictures/dk-poster.jpg" alt="Dragon Kisser game artwork">
+                </a>
 
-                    <a class="featured-image" href="dragonkisser.html" aria-label="Open the Dragon Kisser project showcase">
-                        <img src="media/pictures/dk-poster.jpg" alt="Dragon Kisser game artwork">
+                <div class="featured-content">
+
+                    <div class="project-top">
+                        <h3>Dragon Kisser</h3>
+                        <div class="meta">BYU Senior Capstone · 2025–2026</div>
+                    </div>
+
+                    <a class="project-main-link" href="dragonkisser.html">
+                        <p>
+                            Dragon Kisser is a boss-fight game centered around Domingo, a chicken trying to romance Luciana, a dragon. I was on Team Luciana, where I built her AI behavior using Unreal State Trees and Behavior Trees, and her Animation Blueprint with procedural animation for her neck, head, and eyes.
+                        </p>
                     </a>
 
-                    <div class="featured-content">
-
-                        <div class="project-top">
-                            <h3>Dragon Kisser</h3>
-                            <div class="meta">BYU Senior Capstone · 2025–2026</div>
-                        </div>
-
-                        <a class="project-main-link" href="dragonkisser.html">
-                            <p>
-                                Dragon Kisser is a boss-fight game centered around Domingo, a chicken trying to romance Luciana, a dragon. I work on Team Luciana, implementing her AI behavior using Unreal State Trees and Behavior Trees, and her Animation Blueprint with procedural animation for her neck, head, and eyes.
-                            </p>
-                        </a>
-
-                        <div class="tags">
-                            <span class="tag">Unreal Engine</span>
-                            <span class="tag">State Trees</span>
-                            <span class="tag">Behavior Trees</span>
-                            <span class="tag">Perforce</span>
-                            <span class="tag">Technical Animation</span>
-                        </div>
-
-                        <div class="project-actions">
-                            <a class="button primary" href="dragonkisser.html">Explore Project</a>
-
-                            <a class="button small" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">Play on Steam</a>
-                        </div>
-
+                    <div class="tags">
+                        <span class="tag">Unreal Engine</span>
+                        <span class="tag">State Trees</span>
+                        <span class="tag">Behavior Trees</span>
+                        <span class="tag">Perforce</span>
+                        <span class="tag">Technical Animation</span>
                     </div>
-                </article>
-            </div>
+
+                    <div class="project-actions">
+                        <a class="button primary" href="dragonkisser.html">Explore Project</a>
+                        <a class="button small" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">Play on Steam</a>
+                    </div>
+
+                </div>
+            </article>
         </section>
 
     </main>
 
     <footer>
         <div class="wrap">
-            © <span id="year"></span> Camrynn Zumwalt · Built with HTML & CSS · GitHub Pages
+            <div class="footer-links">
+                <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">LinkedIn</a> ·
+                <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">GitHub</a> ·
+                <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">YouTube</a>
+            </div>
+            © <span id="year"></span> Camrynn Zumwalt · Built with HTML &amp; CSS · GitHub Pages
         </div>
     </footer>
 

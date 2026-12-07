@@ -5,51 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact | Camrynn Zumwalt</title>
     <meta name="description" content="Contact Camrynn Zumwalt, gameplay programmer focused on game AI and gameplay systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Camrynn Zumwalt">
+    <meta property="og:description" content="Contact Camrynn Zumwalt, gameplay programmer focused on game AI and gameplay systems.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+
     <style>
-        :root{--bg:#121116;--paper:#1c1921;--ink:#eeeaf1;--muted:#aaa1b0;--line:#37303d;--accent:#a58acb;--accent-light:#30273b;--max:1040px}
-        *{box-sizing:border-box}
-        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-        a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-        .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-        header{padding:18px 0;border-bottom:1px solid var(--line)}
-        .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-        .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em}
-        .brand-role{font-weight:500;letter-spacing:0;color:var(--muted);font-size:.78rem;white-space:nowrap;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}
-        .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block}
-        .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-        .nav-links a{color:var(--muted);font-size:.94rem}
-        .nav-links a.active{color:var(--accent);font-weight:700;background:rgba(119,103,165,.12);padding:6px 10px;border-radius:8px}
-        main{padding:34px 0 56px}
-        .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700}
-        h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}
-        .intro{max-width:650px;color:var(--muted);margin:0 0 26px;font-size:1.08rem}
-        .contact-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
-        .form-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px}
-        .contact-info{position:sticky;top:24px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--muted)}
-        .contact-info strong{color:var(--ink)}
-        .contact-info h2{font-size:1.3rem;margin:0 0 14px}
-        .contact-info p{margin:0 0 12px}
-        .contact-info p:last-child{margin-bottom:0}
-        form{display:grid;gap:16px}
-        .field{display:grid;gap:6px}
-        label{font-weight:600;font-size:.94rem}
-        input,textarea{width:100%;font:inherit;color:var(--ink);background:#15131a;border:1px solid var(--line);border-radius:8px;padding:11px 13px;outline:none}
-        input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(165,138,203,.14)}
-        textarea{min-height:170px;resize:vertical}
-        .optional{color:var(--muted);font-weight:400;font-size:.86rem}
-        button{justify-self:start;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;padding:10px 17px;font:inherit;font-weight:650;cursor:pointer}
-        button:disabled{opacity:.65;cursor:wait}
-        .status{display:none;border-radius:8px;padding:11px 14px;font-size:.94rem}
-        .status.show{display:block}.status.success{color:#c4e8ce;background:#1c2a22;border:1px solid #355441}.status.error{color:#f1c1c1;background:#2b1d21;border:1px solid #58323c}
-        .alt{color:var(--muted);margin-top:18px;font-size:.92rem}
-        footer{padding:32px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-        @media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.contact-layout{grid-template-columns:1fr}.form-card{padding:18px}.contact-info{position:static}main{padding-top:24px}}
+        main { padding: 34px 0 56px; }
+        h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 12px 0; }
+        .intro { max-width: 650px; color: var(--muted); margin: 0 0 26px; font-size: 1.08rem; }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .form-card,
+        .contact-info {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        .form-card { padding: 26px; }
+
+        .contact-info { position: sticky; top: 24px; padding: 22px; color: var(--muted); }
+        .contact-info strong { color: var(--ink); }
+        .contact-info h2 { font-size: 1.3rem; margin: 0 0 14px; }
+        .contact-info p { margin: 0 0 12px; }
+        .contact-info p:last-child { margin-bottom: 0; }
+
+        form { display: grid; gap: 16px; }
+        .field { display: grid; gap: 6px; }
+        label { font-weight: 600; font-size: .94rem; }
+
+        input, textarea {
+            width: 100%;
+            font: inherit;
+            color: var(--ink);
+            background: #15131a;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 11px 13px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(165, 138, 203, .14);
+        }
+
+        textarea { min-height: 170px; resize: vertical; }
+        .optional { color: var(--muted); font-weight: 400; font-size: .86rem; }
+
+        /* Spam trap: hidden from people, filled in by bots */
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+        button {
+            justify-self: start;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 17px;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        button:disabled { opacity: .65; cursor: wait; }
+
+        .status { display: none; border-radius: 8px; padding: 11px 14px; font-size: .94rem; }
+        .status.show { display: block; }
+        .status.success { color: #c4e8ce; background: #1c2a22; border: 1px solid #355441; }
+        .status.error { color: #f1c1c1; background: #2b1d21; border: 1px solid #58323c; }
+
+        @media (max-width: 700px) {
+            main { padding-top: 24px; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-card { padding: 18px; }
+            .contact-info { position: static; }
+        }
     </style>
 </head>
 <body>
 <header>
     <div class="wrap nav">
-        <div class="brand"><img src="media/pictures/linkedinpfp.png" alt="Profile photo">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></div>
+        <a class="brand" href="index.html"><img src="media/pictures/linkedinpfp.png" alt="">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></a>
         <nav class="nav-links" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="projects.html">Projects</a>
@@ -58,43 +103,59 @@
         </nav>
     </div>
 </header>
+
 <main class="wrap">
     <span class="eyebrow">Contact</span>
     <h1>Get in Touch</h1>
     <p class="intro">Have a question about my work, an opportunity, or want to talk games? I'd love to hear from you.</p>
+
     <div class="contact-layout">
-    <div class="form-card">
-        <form id="contact-form" action="https://formspree.io/f/xnpdbplg" method="POST">
-            <input type="hidden" name="_subject" value="New Portfolio Contact">
-            <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-                <label for="subject">Subject <span class="optional">(optional)</span></label>
-                <input id="subject" name="subject" type="text">
-            </div>
-            <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-            </div>
-            <div id="form-status" class="status" role="status" aria-live="polite"></div>
-            <button id="submit-button" type="submit">Send Message</button>
-        </form>
-    </div>
-    <aside class="contact-info">
-        <h2>Contact Info</h2>
-        <p><strong>Email</strong> · <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a></p><p><strong>LinkedIn</strong> · <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">Connect</a></p>
-        <p><strong>YouTube</strong> · <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">@CamrynnZumwalt</a></p>
-        <p><strong>GitHub</strong> · <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">@cammaicey</a></p>
-    </aside>
+        <div class="form-card">
+            <form id="contact-form" action="https://formspree.io/f/xnpdbplg" method="POST">
+                <input type="hidden" name="_subject" value="New Portfolio Contact">
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input id="website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="subject">Subject <span class="optional">(optional)</span></label>
+                    <input id="subject" name="subject" type="text">
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <div id="form-status" class="status" role="status" aria-live="polite"></div>
+                <button id="submit-button" type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <aside class="contact-info">
+            <h2>Contact Info</h2>
+            <p><strong>Email</strong> · <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a></p>
+            <p><strong>LinkedIn</strong> · <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">Connect</a></p>
+            <p><strong>YouTube</strong> · <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">@CamrynnZumwalt</a></p>
+            <p><strong>GitHub</strong> · <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">@cammaicey</a></p>
+        </aside>
     </div>
 </main>
-<footer><div class="wrap">© <span id="year"></span> Camrynn Zumwalt · Built with HTML &amp; CSS · GitHub Pages</div></footer>
+
+<footer><div class="wrap"><div class="footer-links">
+                <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">LinkedIn</a> ·
+                <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">GitHub</a> ·
+                <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">YouTube</a>
+            </div>
+            © <span id="year"></span> Camrynn Zumwalt · Built with HTML &amp; CSS · GitHub Pages</div></footer>
+
 <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const form = document.getElementById("contact-form");

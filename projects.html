@@ -3,419 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Projects | Camrynn Zumwalt</title>
     <meta name="description" content="Game projects by Camrynn Zumwalt, gameplay programmer focused on AI and systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects | Camrynn Zumwalt">
+    <meta property="og:description" content="Game projects by Camrynn Zumwalt, gameplay programmer focused on AI and systems.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
 
     <style>
-        :root {
-            --bg: #121116;
-            --paper: #1c1921;
-            --ink: #eeeaf1;
-            --muted: #aaa1b0;
-            --line: #37303d;
-            --accent: #a58acb;
-            --accent-light: #30273b;
-            --max: 1040px;
-        }
+        .hero { padding: 32px 0 14px; }
+        .hero h1 { margin: 0 0 8px; }
+        .hero .lead { margin: 0; }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .wrap {
-            width: min(var(--max), calc(100% - 40px));
-            margin: auto;
-        }
-
-        header {
-            padding: 18px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-weight: 700;
-            letter-spacing: .02em;
-        }
-
-        .brand-role{font-weight:500;letter-spacing:0;color:var(--muted);font-size:.78rem;white-space:nowrap;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}.brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .nav a {
-            color: var(--muted);
-            font-size: .94rem;
-        }
-
-        .hero {
-            padding: 10px 0 8px;
-        }
-
-        .eyebrow {
-            font-size: .8rem;
-            text-transform: uppercase;
-            letter-spacing: .14em;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        h1 {
-            font-size: clamp(2.2rem, 5vw, 4.3rem);
-            line-height: 1.08;
-            letter-spacing: -.045em;
-            margin: 7px 0 5px;
-            font-weight: 750;
-        }
-
-        .lead {
-            max-width: 660px;
-            font-size: 1.13rem;
-            color: var(--muted);
-            margin: 0 0 12px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--line);
-            background: var(--paper);
-            color: var(--ink);
-            font-size: .94rem;
-        }
-
-        .button.primary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: white;
-        }
-
-        section {
-            padding: 6px 0;
-        }
-
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        h2 {
-            font-size: 1.45rem;
-            letter-spacing: -.025em;
-            margin: 0;
-        }
-
-        .hint {
-            color: var(--muted);
-            font-size: .9rem;
-        }
-
-         .projects {
+        .projects {
             display: grid;
-            margin-bottom: 36px;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 10px;
+            gap: 14px;
+            margin-bottom: 40px;
         }
 
         .project {
-            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             background: var(--paper);
-            border: 1px solid var(--line);
+            border: 1px solid #494052;
             border-radius: 12px;
+            transition: transform .18s ease, box-shadow .18s ease;
         }
 
-        .project h3 {
-            margin: 0;
-            font-size: 1.22rem;
+        .project:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(40, 30, 55, .08);
         }
+
+        .project-media {
+            display: block;
+            height: 150px;
+            background: var(--accent-light);
+            overflow: hidden;
+        }
+
+        .project-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            padding: 8px;
+        }
+
+        .project-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #211d2b, #5c4c78);
+        }
+
+        .project-art.nuked { background: linear-gradient(135deg, #22272b, #535c65); }
+
+        .project-art span {
+            font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -.04em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .2);
+        }
+
+        .project-body { padding: 16px; flex: 1; }
 
         .project-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 10px;
+            gap: 4px 10px;
             flex-wrap: wrap;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
-        .project-top .meta {
-            text-align: right;
-        }
-
-        .project-top .nuked-meta {
-            text-align: left;
-        }
-
-        .meta {
-            color: var(--muted);
-            font-size: .78rem;
-        }
-
-        .project p {
-            margin: 3px 0;
-            color: var(--muted);
-            font-size: .78rem;
-            line-height: 1.28;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin: 4px 0;
-        }
-
-        .tag {
-            font-size: .72rem;
-            color: var(--muted);
-            background: #25212b;
-            border-radius: 5px;
-            padding: 2px 6px;
-        }
-
-        .project-link {
-            font-weight: 600;
-        }
-
-        .project-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 4px;
-        }
-
-        .button.small {
-            padding: 4px 7px;
-            font-size: .74rem;
-        }
-
-         .project.featured {
-            padding: 0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-self: stretch;
-            transition: transform .18s ease, box-shadow .18s ease;
-            border-color: #494052;
-        }
-
-        .project.featured:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(40, 30, 55, .08);
-        }
-
-         .featured-image {
-            display: block;
-            height: 150px;
-            background: #30273b;
-            overflow: hidden;
-        }
-
-         .project-art {
-            display: flex;
-            min-height: 150px;
-            height: 150px;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            text-align: center;
-            color: white;
-            background: linear-gradient(135deg, #211d2b, #5c4c78);
-        }
-
-        .project-art.nuked {
-            background: linear-gradient(135deg, #22272b, #535c65);
-        }.project-art span {
-            font-size: clamp(1.2rem, 2.4vw, 1.8rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -.04em;
-            text-shadow: 0 2px 12px rgba(0,0,0,.2);
-        }
-
-         .featured-image img {
-            width: 100%;
-            height: 100%;
-            min-height: 150px;
-            max-height: 150px;
-            display: block;
-            object-fit: contain;
-            object-position: center;
-            padding: 8px;
-            background: #30273b;
-        }
-
-        .featured-content {
-            padding: 9px 10px;
-            flex: 1;
-        }
-
-        .featured-content h3 {
-            font-size: 1.08rem;
-        }
-
-        .featured-content .project-main-link {
-            display: block;
-            color: inherit;
-        }
-
-        .featured-content .project-main-link:hover {
-            text-decoration: none;
-        }
-
-        .featured-content .project-main-link:hover h3 {
-            color: var(--accent);
-        }
-
-        .featured-content .project-main-link:hover p {
-            text-decoration: none;
-        }
-
-        .featured-content .project-main-link p {
-            margin-top: 5px;
-        }
-
-        .featured-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .project.featured .project-actions {
-            margin-top: 5px;
-        }
-
-        .project.featured .project-actions .button {
-            position: relative;
-            z-index: 1;
-        }
-
-        footer {
-            padding: 32px 0 40px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: .85rem;
-        }
+        .project h3 { margin: 0; font-size: 1.2rem; }
+        .meta { color: var(--muted); font-size: .85rem; }
+        .project p { margin: 6px 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 
         @media (max-width: 700px) {
-            .projects {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding: 32px 0 26px;
-            }
-
-            .project {
-                padding: 18px;
-            }
-
-            .nav {
-                align-items: flex-start;
-            }
-
-            .project.featured {
-                grid-template-columns: 1fr;
-            }
-
-            .featured-image {
-                height: 110px;
-            }
-
-            .project-art {
-                min-height: 110px;
-                height: 110px;
-            }
-
-            .featured-image img {
-                min-height: 110px;
-                max-height: 110px;
-            }
-
-            .featured-content {
-                padding: 20px;
-            }
+            .projects { grid-template-columns: 1fr; }
+            .hero { padding: 24px 0 12px; }
+            .project-media { height: 120px; }
         }
-    
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: .94rem;
-        }
-
-        .nav-links a.active {
-            color: var(--accent);
-            font-weight: 700;
-            background: rgba(165, 138, 203, 0.16);
-            padding: 6px 10px;
-            border-radius: 8px;
-        }
-
-    
-        /* Mobile header layout */
-        @media (max-width: 700px) {
-            header { padding: 14px 0; }
-            .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
-            .brand { flex-wrap: wrap; max-width: 100%; }
-            .brand-role { white-space: normal; }
-            .nav-links { flex-wrap: wrap; gap: 10px 14px; }
-        }
-</style>
+    </style>
 </head>
 
 <body>
 
     <header>
         <div class="wrap nav">
-            <div class="brand"><img src="media/pictures/linkedinpfp.png" alt="Profile photo">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></div>
+            <a class="brand" href="index.html"><img src="media/pictures/linkedinpfp.png" alt="">Camrynn Zumwalt<span class="brand-role">Gameplay Programmer · Game AI</span></a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="projects.html" aria-current="page" class="active">Projects</a>
@@ -427,128 +113,95 @@
 
     <main class="wrap">
 
-        <section id="projects">
+        <div class="hero">
+            <h1>Projects</h1>
+            <p class="lead">A collection of game development projects.</p>
+        </div>
 
-            <div class="hero" style="padding:22px 0 12px">
-                <h1>Projects</h1>
-                <p class="lead">
-                    A collection of game development projects.
-                </p>
-            </div>
+        <div class="projects">
 
-            <div class="projects">
-
-                <!-- Dragon Kisser -->
-                <article class="project featured">
-
-                    <a class="featured-image"
-                       href="dragonkisser.html"
-                       aria-label="Open the Dragon Kisser project showcase">
-
-                        <img src="media/pictures/dk-logo.jpg"
-                             alt="Dragon Kisser game artwork">
-                    </a>
-
-                    <div class="featured-content">
-
-                        <div class="project-top">
-                            <h3>Dragon Kisser</h3>
-                            <div class="meta">
-                                BYU Senior Capstone · 2025–2026
-                            </div>
-                        </div>
-
-                        <div class="tags">
-                            <span class="tag">Unreal Engine</span>
-                            <span class="tag">State Trees</span>
-                            <span class="tag">Behavior Trees</span>
-                            <span class="tag">Perforce</span>
-                            <span class="tag">Technical Animation</span>
-                        </div>
-
-                        <div class="project-actions">
-                            <a class="button primary" href="dragonkisser.html">
-                                Explore Project
-                            </a>
-
-                            <a class="button"
-                               href="https://store.steampowered.com/app/4681880/Dragon_Kisser/"
-                               target="_blank"
-                               rel="noreferrer">
-                                Play on Steam
-                            </a>
-                        </div>
-
+            <!-- Dragon Kisser -->
+            <article class="project">
+                <a class="project-media" href="dragonkisser.html" aria-label="Open the Dragon Kisser project showcase">
+                    <img src="media/pictures/dk-logo.jpg" alt="Dragon Kisser game artwork">
+                </a>
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Dragon Kisser</h3>
+                        <div class="meta">BYU Senior Capstone · 2025–2026</div>
                     </div>
-                </article>
-
-                <!-- Welcome to Terror City -->
-                <article class="project featured">
-
-                    <a class="featured-image project-art terrorcity" href="terrorcity.html" aria-label="Open Welcome to Terror City project page">
-                        <span>Welcome to Terror City</span>
-                    </a>
-
-                    <div class="featured-content">
-                        <div class="project-top">
-                            <h3>Welcome to Terror City</h3>
-                            <div class="meta">
-                                Current Project · In Development
-                            </div>
-                        </div>
-
-                        <div class="tags">
-                            <span class="tag">Producer</span>
-                            <span class="tag">Programmer</span>
-                            <span class="tag">Tech Artist</span>
-                        </div>
-
-                        <div class="project-actions"><a class="button primary" href="terrorcity.html">Explore Project</a></div>
+                    <p>A boss-fight game on Steam where I built the dragon Luciana's AI and procedural animation.</p>
+                    <div class="tags">
+                        <span class="tag">Unreal Engine</span>
+                        <span class="tag">State Trees</span>
+                        <span class="tag">Behavior Trees</span>
+                        <span class="tag">Perforce</span>
+                        <span class="tag">Technical Animation</span>
                     </div>
-
-                </article>
-
-                <!-- Nuked by Noon -->
-                <article class="project featured">
-
-                    <a class="featured-image project-art nuked" href="nukedbynoon.html" aria-label="Open Nuked by Noon project showcase">
-                        <span>Nuked by Noon</span>
-                    </a>
-
-                    <div class="featured-content">
-                        <div class="project-top">
-                            <h3>Nuked by Noon</h3>
-                            <div class="meta nuked-meta">
-                                CSANM 342: Real-Time Techniques / CSANM 494R: Special Problems · 2025–2026
-                            </div>
-                        </div>
-
-                        
-
-                        <div class="tags">
-                            <span class="tag">Unreal Engine</span>
-                            <span class="tag">AI Perception</span>
-                            <span class="tag">State Trees</span>
-                        </div>
-
-                        <div class="project-actions">
-                            <a class="button primary" href="nukedbynoon.html">
-                                Explore Project
-                            </a>
-                        </div>
+                    <div class="project-actions">
+                        <a class="button primary small" href="dragonkisser.html">Explore Project</a>
+                        <a class="button small" href="https://store.steampowered.com/app/4681880/Dragon_Kisser/" target="_blank" rel="noreferrer">Play on Steam</a>
                     </div>
+                </div>
+            </article>
 
-                </article>
+            <!-- Welcome to Terror City -->
+            <article class="project">
+                <a class="project-media project-art" href="terrorcity.html" aria-label="Open Welcome to Terror City project page">
+                    <span>Welcome to Terror City</span>
+                </a>
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Welcome to Terror City</h3>
+                        <div class="meta">Current Project · In Development</div>
+                    </div>
+                    <p>A game currently in development, where I'm working as producer, programmer, and tech artist.</p>
+                    <div class="tags">
+                        <span class="tag">Producer</span>
+                        <span class="tag">Programmer</span>
+                        <span class="tag">Tech Artist</span>
+                    </div>
+                    <div class="project-actions">
+                        <a class="button primary small" href="terrorcity.html">Explore Project</a>
+                    </div>
+                </div>
+            </article>
 
-            </div>
-        </section>
+            <!-- Nuked by Noon -->
+            <article class="project">
+                <a class="project-media project-art nuked" href="nukedbynoon.html" aria-label="Open Nuked by Noon project showcase">
+                    <span>Nuked by Noon</span>
+                </a>
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Nuked by Noon</h3>
+                        <div class="meta">Class Project · 2025–2026</div>
+                    </div>
+                    <p>A stealth game with enemy AI that detects, searches for, and attacks the player.</p>
+                    <div class="tags">
+                        <span class="tag">Unreal Engine</span>
+                        <span class="tag">AI Perception</span>
+                        <span class="tag">State Trees</span>
+                    </div>
+                    <div class="project-actions">
+                        <a class="button primary small" href="nukedbynoon.html">Explore Project</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
 
     </main>
 
-    <!-- Footer: kept once, with automatically updating year -->
     <footer>
         <div class="wrap">
-            © <span id="year"></span> Camrynn Zumwalt · Built with HTML & CSS · GitHub Pages
+            <div class="footer-links">
+                <a href="mailto:czumwalt1313@gmail.com">czumwalt1313@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/camrynn-zumwalt-53849736b/" target="_blank" rel="noreferrer">LinkedIn</a> ·
+                <a href="https://github.com/cammaicey" target="_blank" rel="noreferrer">GitHub</a> ·
+                <a href="https://www.youtube.com/@CamrynnZumwalt" target="_blank" rel="noreferrer">YouTube</a>
+            </div>
+            © <span id="year"></span> Camrynn Zumwalt · Built with HTML &amp; CSS · GitHub Pages
         </div>
     </footer>
 

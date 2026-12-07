@@ -1,0 +1,299 @@
+/* Shared styles for every page. Page-specific styles stay in each page's <style> block. */
+
+:root {
+    --bg: #121116;
+    --paper: #1c1921;
+    --ink: #eeeaf1;
+    --muted: #aaa1b0;
+    --line: #37303d;
+    --accent: #a58acb;
+    --accent-light: #30273b;
+    --max: 1040px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+    width: min(var(--max), calc(100% - 40px));
+    margin: auto;
+}
+
+/* ---------- Header ---------- */
+header {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--ink);
+}
+
+.brand:hover { text-decoration: none; }
+
+.brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.brand-role {
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-size: .78rem;
+    white-space: nowrap;
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+    margin-left: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: .94rem;
+}
+
+.nav-links a.active {
+    color: var(--accent);
+    font-weight: 700;
+    background: rgba(165, 138, 203, .16);
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+/* ---------- Common elements ---------- */
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4.3rem);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    margin: 14px 0 12px;
+    font-weight: 750;
+}
+
+h2 {
+    font-size: 1.45rem;
+    letter-spacing: -.025em;
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.lead {
+    max-width: 660px;
+    font-size: 1.13rem;
+    color: var(--muted);
+    margin: 0 0 24px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: .94rem;
+}
+
+.button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.button.small {
+    padding: 6px 11px;
+    font-size: .85rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.tag {
+    font-size: .8rem;
+    color: var(--muted);
+    background: #25212b;
+    border-radius: 5px;
+    padding: 3px 8px;
+}
+
+.project-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+footer {
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* ---------- Project pages (Dragon Kisser, Terror City, Nuked by Noon) ---------- */
+.project-layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 32px 0;
+}
+
+.project-sidebar {
+    position: sticky;
+    top: 24px;
+    margin-top: 8px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.sidebar-heading {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px 8px 9px;
+}
+
+.project-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.project-sidebar nav a {
+    display: block;
+    color: var(--muted);
+    padding: 8px 9px;
+    border-radius: 7px;
+    font-size: .92rem;
+    line-height: 1.35;
+}
+
+.project-sidebar nav a:hover,
+.project-sidebar nav a.active {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.project-sidebar nav a:hover { text-decoration: none; }
+.project-sidebar nav a.active { font-weight: 700; }
+
+.project-content { min-width: 0; }
+
+.project-content h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin: 8px 0;
+}
+
+.subtitle { color: var(--muted); margin-bottom: 22px; }
+
+.intro {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 760px;
+}
+
+.section { margin-top: 42px; }
+.section h2 { font-size: 1.35rem; margin: 0 0 14px; }
+
+.focus-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 26px 0 10px;
+}
+
+.focus-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 18px;
+}
+
+.focus-section h2 { font-size: 1.2rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .project-layout { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+    .project-sidebar { position: static; margin: 0; padding: 10px; }
+    .project-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+    .project-sidebar nav a { font-size: .82rem; padding: 7px 9px; }
+}
+
+@media (max-width: 700px) {
+    header { padding: 14px 0; }
+    .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .brand { flex-wrap: wrap; max-width: 100%; }
+    .brand-role { white-space: normal; }
+    .nav-links { flex-wrap: wrap; gap: 10px 14px; }
+}
+
+@media (max-width: 600px) {
+    .focus-sections { grid-template-columns: 1fr; }
+}
+
+.footer-links { margin-bottom: 8px; font-size: .92rem; }
