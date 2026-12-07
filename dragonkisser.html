@@ -37,7 +37,14 @@
         .media-card .embed { border-radius: 0; }
         .media-card .caption { padding: 12px 14px; margin: 0; }
 
-        .tech-breakdown { display: grid; gap: 18px; }
+        .tech-dropdown { border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; background: var(--paper); }
+        .tech-dropdown > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+        .tech-dropdown > summary::-webkit-details-marker { display: none; }
+        .tech-dropdown > summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+        .tech-dropdown[open] > summary::after { content: "−"; }
+        .tech-dropdown > summary h2 { margin: 0; }
+        .tech-dropdown > .section-desc { margin-top: 0; }
+        .tech-breakdown { display: grid; gap: 18px; padding-bottom: 18px; }
         .tech-item { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr); gap: 18px; align-items: start; }
         .tech-item:nth-child(even) .tech-image { order: 2; }
         .tech-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; }
@@ -102,8 +109,8 @@
                 <li><strong>Her Animation Blueprint</strong>, with procedural animation for her neck, head, and eyes.</li>
                 </ul>
             </section>
-            <section class="section">
-                <h2>Boss AI &amp; Attack Design</h2>
+            <details class="section tech-dropdown">
+                <summary><h2>Boss AI &amp; Attack Design</h2></summary>
                 <p class="section-desc">I developed Luciana's boss AI using Unreal Engine State Trees and Behavior Trees, structuring the encounter into three increasingly intense phases.</p>
                 <div class="tech-breakdown">
                     <article class="tech-item">
@@ -123,10 +130,10 @@
                         </div>
                     </article>
                 </div>
-            </section>
+            </details>
 
-            <section class="section">
-                <h2>Technical Animation &amp; Animation Blueprint</h2>
+            <details class="section tech-dropdown">
+                <summary><h2>Technical Animation &amp; Animation Blueprint</h2></summary>
                 <p class="section-desc">I developed Luciana's Animation Blueprint, using procedural look-at logic and animation layering to support gameplay reactions and movement.</p>
                 <div class="tech-breakdown">
                     <article class="tech-item">
@@ -145,7 +152,7 @@
                         </div>
                     </article>
                 </div>
-            </section>
+            </details>
 
             <section class="section">
                 <h2>Featured coverage</h2>
